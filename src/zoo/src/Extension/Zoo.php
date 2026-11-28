@@ -118,6 +118,15 @@ class Zoo extends CMSPlugin implements SubscriberInterface
         $params['item_priority']   = $priority;
         $params['item_changefreq'] = $changefreq;
 
+        // The XML sitemap is public: only public view levels, independent of the user
+        // who creates the file (e.g. an admin in the backend)
+        $user = Factory::getApplication()->getIdentity();
+        if ($sitemap->isXmlsitemap() || is_null($user)) {
+            $params['groups'] = [1, 5];
+        } else {
+            $params['groups'] = array_map('intval', $user->getAuthorisedViewLevels());
+        }
+
         $this->getCategoryTree($sitemap, $parent, $params);
 
     }
@@ -194,10 +203,12 @@ class Zoo extends CMSPlugin implements SubscriberInterface
                 ->where(
                     array(
                         $db->qn('application_id') . '=' . $db->q($appid),
+                        $db->qn('state') . ' = 1',
                         'DATEDIFF(' . $db->qn('publish_up') . ' , NOW()) <=0',
                         'IF(' . $db->qn('publish_down') . ' >0, DATEDIFF( ' . $db->qn('publish_down') . ', NOW( ) ) >0, true )'
                     )
                 )
+                ->whereIn($db->qn('access'), $params['groups'])
                 ->order($db->qn('publish_up'));
 
             if ($sitemap->isNewssitemap()) {
@@ -208,12 +219,6 @@ class Zoo extends CMSPlugin implements SubscriberInterface
             $items = $db->loadObjectList();
 
             foreach ($items as $item) {
-                if (
-                    $sitemap->isNews
-                    && strtotime($item->publish_up) < ($sitemap->now - (3 * 86400))
-                ) {
-                    continue;
-                }
                 $node             = new \stdclass;
                 $node->id         = $parent->id;
                 $id               = $node->uid = $parent->uid . 'i' . $item->id;
