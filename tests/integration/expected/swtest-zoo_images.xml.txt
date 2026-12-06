@@ -1,0 +1,2 @@
+{BASE}/index.php/sw-zoo-menu/item/sw-zoo-public
+    image: {BASE}/images/joomla_black.png

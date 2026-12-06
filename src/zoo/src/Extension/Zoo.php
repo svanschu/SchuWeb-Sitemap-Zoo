@@ -248,7 +248,7 @@ class Zoo extends CMSPlugin implements SubscriberInterface
 
     private function getImages(&$elements_json)
     {
-        $urlBase = Uri::base();
+        $urlBase = Uri::root();
 
         $urlBaseLen = strlen($urlBase);
 

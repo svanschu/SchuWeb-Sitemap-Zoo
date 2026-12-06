@@ -1,0 +1,4 @@
+{BASE}/index.php/sw-zoo-menu | changefreq=weekly | priority=0.5
+{BASE}/index.php/sw-zoo-menu/category/sw-zoo-cat | changefreq=weekly | priority=0.5
+{BASE}/index.php/sw-zoo-menu/item/sw-zoo-public | changefreq=weekly | priority=0.5
+{BASE}/index.php/sw-zoo-menu/item/sw-zoo-no-image | changefreq=weekly | priority=0.5

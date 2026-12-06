@@ -1,0 +1,5 @@
+# SW Test Zoo
+SW Zoo -> /index.php/sw-zoo-menu
+  SW Zoo Cat -> /index.php/sw-zoo-menu/category/sw-zoo-cat
+  SW Zoo Public -> /index.php/sw-zoo-menu/item/sw-zoo-public
+  SW Zoo No Image -> /index.php/sw-zoo-menu/item/sw-zoo-no-image
