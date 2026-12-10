@@ -2,6 +2,26 @@
     <changelog>
         <element>schuweb_sitemap_zoo</element>
         <type>component</type>
+        <version>5.2.2</version>
+        <fix>
+            <item>fix unpublished and non-public Zoo items listed in the sitemap (security)</item>
+            <item>fix image URLs with /administrator/ when the image sitemap is written in the backend</item>
+        </fix>
+        <addition>
+            <item>add Joomla 6 support</item>
+        </addition>
+        <change>
+        </change>
+        <remove>
+        </remove>
+        <note>
+            <item>requires PHP 8.1 or newer</item>
+            <item>Zoo 4.1.5 on Joomla 6 needs the plugin 'Behaviour - Backward Compatibility 6' enabled</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>schuweb_sitemap_zoo</element>
+        <type>component</type>
         <version>5.2.1</version>
         <fix>
             <item>fix deprecated getDbo()</item>
